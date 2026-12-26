@@ -6,7 +6,7 @@ const VIEWPORTS = [
   { width: 1440, height: 900, label: "desktop" },
 ] as const;
 
-const OFFICIAL_PRICES = ["S/ 600", "S/ 900", "S/ 1,125"];
+const OFFICIAL_PRICES = ["S/ 600", "S/ 900", "S/ 1,500"];
 
 for (const viewport of VIEWPORTS) {
   test.describe(`responsive smoke @ ${viewport.width}px`, () => {

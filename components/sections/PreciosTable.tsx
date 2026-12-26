@@ -5,6 +5,7 @@ import {
   formatLaunchPrice,
   formatMonthly,
   formatSoles,
+  getImplementationPrice,
   type Package,
 } from "@/lib/packages";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
@@ -30,7 +31,8 @@ export function PreciosTable({ packages }: PreciosTableProps) {
           </h2>
           <p className="mt-3 font-body text-base text-brand-text">
             Precios en soles (PEN) con IGV incluido. El descuento aplica al pago único de
-            implementación, no a la mensualidad. Hasta agotar 5 cupos.
+            implementación, no a la mensualidad. Vale para Presencia y Catálogo,
+            hasta agotar 5 cupos.
           </p>
         </div>
 
@@ -54,11 +56,13 @@ export function PreciosTable({ packages }: PreciosTableProps) {
                   {pkg.audience}
                 </p>
 
-                <p className="font-body text-sm text-brand-text/80 line-through">
-                  S/ {formatSoles(pkg.listPrice)}
-                </p>
+                {pkg.launchPrice !== undefined ? (
+                  <p className="font-body text-sm text-brand-text/80 line-through">
+                    S/ {formatSoles(pkg.listPrice)}
+                  </p>
+                ) : null}
                 <p className="font-heading text-3xl font-bold text-brand-primary">
-                  {formatLaunchPrice(pkg.launchPrice)}
+                  {formatLaunchPrice(getImplementationPrice(pkg))}
                 </p>
                 <p className="mt-1 font-body text-sm text-brand-text">
                   + {formatMonthly(pkg.monthly)}

@@ -2,6 +2,7 @@ import {
   formatLaunchPrice,
   formatMonthly,
   formatPricesSummary,
+  getImplementationPrice,
   getPackageById,
 } from "./packages";
 import type { WhatsAppIntent } from "./whatsapp";
@@ -280,7 +281,7 @@ export const BOT_NODES: Record<string, BotNode> = {
   },
   prices: {
     id: "prices",
-    text: `Precios en soles (PEN) con IGV incluido. Implementación con Socios Fundadores −25%: ${formatPricesSummary()} El descuento aplica al pago único, no a la mensualidad. 5 cupos.`,
+    text: `Precios en soles (PEN) con IGV incluido. Implementación: ${formatPricesSummary()} Presencia y Catálogo ya tienen el −25% de Socios Fundadores, que aplica al pago único, no a la mensualidad. 5 cupos.`,
     replies: [
       { id: "price-presencia", label: "Ver Presencia", next: "price-presencia" },
       { id: "price-catalogo", label: "Ver Catálogo", next: "price-catalogo" },
@@ -291,7 +292,7 @@ export const BOT_NODES: Record<string, BotNode> = {
   },
   "price-presencia": {
     id: "price-presencia",
-    text: `Presencia: web de una página, ficha de Google Maps optimizada, botón de WhatsApp y Libro de Reclamaciones. Implementación ${formatLaunchPrice(getPackageById("presencia")!.launchPrice)} + ${formatMonthly(getPackageById("presencia")!.monthly)}, con IGV incluido. Te pasamos al equipo por WhatsApp para armar la propuesta.`,
+    text: `Presencia: web de una página, ficha de Google Maps optimizada, botón de WhatsApp y Libro de Reclamaciones. Implementación ${formatLaunchPrice(getImplementationPrice(getPackageById("presencia")!))} + ${formatMonthly(getPackageById("presencia")!.monthly)}, con IGV incluido. Te pasamos al equipo por WhatsApp para armar la propuesta.`,
     replies: [
       { id: "presencia-wa", label: "Continuar en WhatsApp", next: "wa-presencia" },
       { id: "presencia-back", label: "Ver otros paquetes", next: "prices" },
@@ -300,7 +301,7 @@ export const BOT_NODES: Record<string, BotNode> = {
   },
   "price-catalogo": {
     id: "price-catalogo",
-    text: `Catálogo (recomendado): todo lo de Presencia más una carta o catálogo que tú editas y pedidos que llegan armados a tu WhatsApp. Implementación ${formatLaunchPrice(getPackageById("catalogo")!.launchPrice)} + ${formatMonthly(getPackageById("catalogo")!.monthly)}, con IGV incluido. ¿Hablamos por WhatsApp?`,
+    text: `Catálogo (recomendado): todo lo de Presencia más una carta o catálogo que tú editas y pedidos que llegan armados a tu WhatsApp. Implementación ${formatLaunchPrice(getImplementationPrice(getPackageById("catalogo")!))} + ${formatMonthly(getPackageById("catalogo")!.monthly)}, con IGV incluido. ¿Hablamos por WhatsApp?`,
     replies: [
       { id: "catalogo-wa", label: "Continuar en WhatsApp", next: "wa-catalogo" },
       { id: "catalogo-back", label: "Ver otros paquetes", next: "prices" },
@@ -309,7 +310,7 @@ export const BOT_NODES: Record<string, BotNode> = {
   },
   "price-citas": {
     id: "price-citas",
-    text: `Citas llega próximamente: todo lo de Presencia más un agente de WhatsApp que responde, agenda la cita y pasa a una persona. Precio previsto: ${formatLaunchPrice(getPackageById("citas")!.launchPrice)} + ${formatMonthly(getPackageById("citas")!.monthly)}, con IGV incluido. Todavía no está a la venta, pero puedes entrar a la lista de espera.`,
+    text: `Citas llega próximamente: todo lo de Presencia más un agente de WhatsApp que responde, agenda la cita y pasa a una persona. Precio previsto: ${formatLaunchPrice(getImplementationPrice(getPackageById("citas")!))} + ${formatMonthly(getPackageById("citas")!.monthly)}, con IGV incluido. Todavía no está a la venta, pero puedes entrar a la lista de espera.`,
     replies: [
       { id: "citas-wa", label: "Unirme a la lista de espera", next: "wa-citas" },
       { id: "citas-back", label: "Ver otros paquetes", next: "prices" },
@@ -318,7 +319,7 @@ export const BOT_NODES: Record<string, BotNode> = {
   },
   "price-scroll": {
     id: "price-scroll",
-    text: "Abajo en la página está la tabla completa (Presencia, Catálogo y Citas) con el badge Socios Fundadores. Si quieres, también te lo explico por WhatsApp.",
+    text: "Abajo en la página está la tabla completa (Presencia, Catálogo y Citas) con el precio Socios Fundadores de Presencia y Catálogo. Si quieres, también te lo explico por WhatsApp.",
     replies: [
       { id: "scroll-wa", label: "Consultar por WhatsApp", next: "wa-precios" },
       { id: "scroll-back", label: "Ver otras opciones", next: "welcome" },

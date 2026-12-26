@@ -22,7 +22,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "¿Qué incluye el Programa Socios Fundadores?",
     answer:
-      "Descuento del −25% en la implementación a cambio de tu testimonio como cliente fundador. Cupos limitados (5). Ver nota legal en tabla de precios.",
+      "Descuento del −25% en la implementación de los paquetes Presencia y Catálogo, a cambio de tu testimonio como cliente fundador. Son 5 cupos y no incluye el paquete Citas. Ver nota legal en tabla de precios.",
   },
   {
     question: "¿Cuánto demora la implementación?",

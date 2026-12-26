@@ -7,7 +7,8 @@ export type Package = {
   name: string;
   audience: string;
   listPrice: number;
-  launchPrice: number;
+  /** Precio Socio Fundador. Sin valor: el paquete no entra en la promoción. */
+  launchPrice?: number;
   monthly: number;
   features: string[];
   recommended?: boolean;
@@ -53,7 +54,6 @@ export const PACKAGES: Package[] = [
     name: "Citas",
     audience: "Para clínicas dentales y talleres",
     listPrice: 1500,
-    launchPrice: 1125,
     monthly: 199,
     features: [
       "Todo lo de Presencia",
@@ -73,15 +73,24 @@ export function formatLaunchPrice(amount: number): string {
   return `S/ ${formatSoles(amount)}`;
 }
 
+/** Pago de implementación vigente: precio Socio Fundador si aplica, si no el de lista. */
+export function getImplementationPrice(pkg: Package): number {
+  return pkg.launchPrice ?? pkg.listPrice;
+}
+
 export function formatMonthly(amount: number): string {
   return `S/ ${formatSoles(amount)} / mes`;
 }
 
 export function formatPricesSummary(): string {
-  const impl = PACKAGES.map(
-    (p) =>
-      `${p.name} ${formatLaunchPrice(p.launchPrice)}${p.comingSoon ? " (próximamente)" : ""}`,
-  ).join(", ");
+  const impl = PACKAGES.map((p) => {
+    const notes = [
+      p.launchPrice === undefined ? "precio de lista" : null,
+      p.comingSoon ? "próximamente" : null,
+    ].filter(Boolean);
+    const suffix = notes.length > 0 ? ` (${notes.join(", ")})` : "";
+    return `${p.name} ${formatLaunchPrice(getImplementationPrice(p))}${suffix}`;
+  }).join(", ");
   const monthly = PACKAGES.map((p) => formatSoles(p.monthly)).join(" / ");
   return `${impl}. Mensualidad: S/ ${monthly}.`;
 }

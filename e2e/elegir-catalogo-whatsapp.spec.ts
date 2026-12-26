@@ -42,7 +42,7 @@ test("Elegir Catálogo abre WhatsApp con mensaje canónico del paquete Catálogo
   }
 });
 
-test("Citas se muestra como próximamente y lleva a la lista de espera", async ({
+test("Citas se muestra como próximamente, a precio de lista, y lleva a la lista de espera", async ({
   page,
 }) => {
   await page.goto("/");
@@ -51,6 +51,9 @@ test("Citas se muestra como próximamente y lleva a la lista de espera", async (
   await expect(
     precios.getByText("Próximamente", { exact: true }),
   ).toBeVisible();
+  const citasPrice = precios.getByText("S/ 1,500", { exact: true });
+  await expect(citasPrice).toHaveCount(1);
+  await expect(citasPrice).not.toHaveClass(/line-through/);
   await expect(
     page.getByRole("link", { name: /Elegir paquete Citas/ }),
   ).toHaveCount(0);
