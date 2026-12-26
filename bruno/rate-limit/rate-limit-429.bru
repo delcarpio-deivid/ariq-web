@@ -18,7 +18,7 @@ body:json {
   {
     "nombre": "Rate Limit Probe",
     "telefono": "987654321",
-    "paquete": "pro"
+    "paquete": "catalogo"
   }
 }
 
@@ -27,7 +27,7 @@ script:pre-request {
   const payload = {
     nombre: "Rate Limit Probe",
     telefono: "987654321",
-    paquete: "pro",
+    paquete: "catalogo",
   };
 
   for (let i = 1; i <= 5; i += 1) {

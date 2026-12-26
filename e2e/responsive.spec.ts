@@ -6,13 +6,13 @@ const VIEWPORTS = [
   { width: 1440, height: 900, label: "desktop" },
 ] as const;
 
-const OFFICIAL_PRICES = ["S/ 600", "S/ 900", "S/ 1,350"];
+const OFFICIAL_PRICES = ["S/ 600", "S/ 900", "S/ 1,125"];
 
 for (const viewport of VIEWPORTS) {
   test.describe(`responsive smoke @ ${viewport.width}px`, () => {
     test.use({ viewport: { width: viewport.width, height: viewport.height } });
 
-    test("sin overflow horizontal, precios oficiales y CTA Pro accesible", async ({
+    test("sin overflow horizontal, precios oficiales y CTA Catálogo accesible", async ({
       page,
     }) => {
       await page.goto("/");
@@ -29,13 +29,17 @@ for (const viewport of VIEWPORTS) {
       ).toBeVisible();
 
       for (const price of OFFICIAL_PRICES) {
-        await expect(page.getByText(price, { exact: true }).first()).toBeVisible();
+        await expect(
+          page.getByText(price, { exact: true }).first(),
+        ).toBeVisible();
       }
 
-      const proCta = page.getByRole("link", { name: /Elegir paquete Pro/ });
-      await expect(proCta).toBeVisible();
+      const catalogoCta = page.getByRole("link", {
+        name: /Elegir paquete Catálogo/,
+      });
+      await expect(catalogoCta).toBeVisible();
 
-      const tapTarget = await proCta.evaluate((element) => {
+      const tapTarget = await catalogoCta.evaluate((element) => {
         const rect = element.getBoundingClientRect();
         const style = window.getComputedStyle(element);
         const minHeight = Number.parseFloat(style.minHeight) || 0;

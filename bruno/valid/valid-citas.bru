@@ -1,7 +1,7 @@
 meta {
-  name: Valid Pro
+  name: Valid Citas
   type: http
-  seq: 1
+  seq: 3
 }
 
 post {
@@ -16,10 +16,10 @@ headers {
 
 body:json {
   {
-    "nombre": "María López",
-    "telefono": "987654321",
-    "paquete": "pro",
-    "negocio": "Cafetería Centro"
+    "nombre": "Ana Torres",
+    "telefono": "998877665",
+    "paquete": "citas",
+    "negocio": "Clínica Dental Sur"
   }
 }
 
@@ -28,11 +28,10 @@ tests {
     expect(res.status).to.equal(202);
   });
 
-  test("includes whatsappUrl with lead details", function() {
+  test("includes whatsappUrl with waitlist for paquete Citas", function() {
     expect(res.body.whatsappUrl).to.be.a("string");
-    expect(res.body.whatsappUrl).to.include("wa.me");
     const decoded = decodeURIComponent(res.body.whatsappUrl);
-    expect(decoded).to.include("María López");
-    expect(decoded).to.include("paquete Pro");
+    expect(decoded).to.include("Ana Torres");
+    expect(decoded).to.include("lista de espera del paquete Citas");
   });
 }

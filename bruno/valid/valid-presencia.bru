@@ -1,7 +1,7 @@
 meta {
-  name: Valid Enterprise
+  name: Valid Presencia
   type: http
-  seq: 3
+  seq: 2
 }
 
 post {
@@ -16,10 +16,9 @@ headers {
 
 body:json {
   {
-    "nombre": "Ana Torres",
-    "telefono": "998877665",
-    "paquete": "enterprise",
-    "negocio": "Ferretería Sur"
+    "nombre": "Carlos Ruiz",
+    "telefono": "912345678",
+    "paquete": "presencia"
   }
 }
 
@@ -28,10 +27,10 @@ tests {
     expect(res.status).to.equal(202);
   });
 
-  test("includes whatsappUrl with paquete Enterprise", function() {
+  test("includes whatsappUrl with paquete Presencia", function() {
     expect(res.body.whatsappUrl).to.be.a("string");
     const decoded = decodeURIComponent(res.body.whatsappUrl);
-    expect(decoded).to.include("Ana Torres");
-    expect(decoded).to.include("paquete Enterprise");
+    expect(decoded).to.include("Carlos Ruiz");
+    expect(decoded).to.include("paquete Presencia");
   });
 }

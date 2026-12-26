@@ -11,7 +11,7 @@ function getWhatsAppText(urlString: string): string {
   return decodeURIComponent(text.replace(/\+/g, "%20"));
 }
 
-test("Elegir Pro abre WhatsApp con mensaje canónico del paquete Pro", async ({
+test("Elegir Catálogo abre WhatsApp con mensaje canónico del paquete Catálogo", async ({
   page,
   context,
 }) => {
@@ -22,12 +22,14 @@ test("Elegir Pro abre WhatsApp con mensaje canónico del paquete Pro", async ({
     page.getByRole("heading", { name: "Paquetes y precios" }),
   ).toBeVisible();
 
-  const proLink = page.getByRole("link", { name: /Elegir paquete Pro/ });
-  const expectedUrl = buildWhatsAppUrl("pro");
-  await expect(proLink).toHaveAttribute("href", expectedUrl);
+  const catalogoLink = page.getByRole("link", {
+    name: /Elegir paquete Catálogo/,
+  });
+  const expectedUrl = buildWhatsAppUrl("catalogo");
+  await expect(catalogoLink).toHaveAttribute("href", expectedUrl);
 
   const popupPromise = context.waitForEvent("page");
-  await proLink.click();
+  await catalogoLink.click();
   const popup = await popupPromise;
 
   const navigated = await popup
@@ -38,4 +40,21 @@ test("Elegir Pro abre WhatsApp con mensaje canónico del paquete Pro", async ({
   if (navigated) {
     expect(getWhatsAppText(popup.url())).toBe(getWhatsAppText(expectedUrl));
   }
+});
+
+test("Citas se muestra como próximamente y lleva a la lista de espera", async ({
+  page,
+}) => {
+  await page.goto("/");
+
+  const precios = page.locator("#precios");
+  await expect(
+    precios.getByText("Próximamente", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: /Elegir paquete Citas/ }),
+  ).toHaveCount(0);
+  await expect(
+    page.getByRole("link", { name: /lista de espera del paquete Citas/ }),
+  ).toHaveAttribute("href", buildWhatsAppUrl("citas"));
 });

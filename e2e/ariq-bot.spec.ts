@@ -11,7 +11,7 @@ function getWhatsAppText(urlString: string): string {
   return decodeURIComponent(text.replace(/\+/g, "%20"));
 }
 
-test("ARIQ Bot preview y calificación de precios cierran en WhatsApp Pro", async ({
+test("ARIQ Bot preview y calificación de precios cierran en WhatsApp Catálogo", async ({
   page,
   context,
 }) => {
@@ -35,10 +35,12 @@ test("ARIQ Bot preview y calificación de precios cierran en WhatsApp Pro", asyn
   await expect(dialog.getByText("En línea · Arequipa")).toBeVisible();
 
   await dialog.getByRole("button", { name: "Consultar Precios" }).click();
-  await dialog.getByRole("button", { name: "WhatsApp: no doy abasto" }).click();
-  await expect(dialog.getByText(/Pro \(recomendado\)/)).toBeVisible();
+  await dialog
+    .getByRole("button", { name: "Los pedidos por chat me quitan tiempo" })
+    .click();
+  await expect(dialog.getByText(/Catálogo \(recomendado\)/)).toBeVisible();
 
-  const expectedUrl = buildWhatsAppUrl("pro");
+  const expectedUrl = buildWhatsAppUrl("catalogo");
   const waLink = dialog.getByRole("link", {
     name: "Continuar la conversación de ARIQ Bot en WhatsApp",
   });

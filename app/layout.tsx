@@ -18,9 +18,9 @@ const plusJakarta = Plus_Jakarta_Sans({
 });
 
 const siteUrl = getSiteUrl();
-const siteTitle = "ARIQ Labs — Automatiza WhatsApp y SEO Local en Arequipa";
+const siteTitle = "ARIQ Labs — Web, Google Maps y WhatsApp para pymes en Arequipa";
 const siteDescription =
-  "Web + Bot IA + ERP liviano para pymes en Arequipa. Implementación en 10 días. Precios en soles desde S/ 600.";
+  "Web, ficha de Google Maps y catálogo con pedidos por WhatsApp para pymes en Arequipa. Listo en 10 días hábiles, desde S/ 600 con IGV incluido.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

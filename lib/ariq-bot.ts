@@ -67,6 +67,11 @@ export const BOT_NODES: Record<string, BotNode> = {
     replies: [
       { id: "demo-rest", label: "Restaurante", next: "demo-rest-qualify" },
       { id: "demo-ferr", label: "Ferretería", next: "demo-ferr-qualify" },
+      {
+        id: "demo-citas",
+        label: "Clínica dental o taller",
+        next: "demo-citas",
+      },
       { id: "demo-other", label: "Otro rubro", next: "demo-otro-qualify" },
     ],
   },
@@ -88,7 +93,7 @@ export const BOT_NODES: Record<string, BotNode> = {
   },
   "demo-restaurante": {
     id: "demo-restaurante",
-    text: "En un restaurante el bot toma pedidos 24/7, confirma horarios y no deja un mensaje sin respuesta aunque estés en cocina. Te mostramos el flujo en una llamada corta. ¿La agendamos?",
+    text: "Con la carta en tu web, el cliente elige y el pedido te llega armado al WhatsApp, aunque estés en cocina. Te mostramos cómo funciona en una llamada corta. ¿La agendamos?",
     replies: [
       { id: "demo-rest-wa", label: "Sí, ver la demo", next: "wa-demo-restaurante" },
       { id: "demo-rest-back", label: "Ver otras opciones", next: "welcome" },
@@ -97,7 +102,7 @@ export const BOT_NODES: Record<string, BotNode> = {
   },
   "demo-restaurante-gap": {
     id: "demo-restaurante-gap",
-    text: "Si los mensajes se acumulan, se van pedidos de la noche y del delivery. El bot toma la orden y te deja solo lo que hay que preparar. ¿Vemos el flujo en una demo corta?",
+    text: "Si los mensajes se acumulan, se pierden pedidos. Con la carta en tu web, cada pedido llega completo al WhatsApp y respondes con menos idas y vueltas. ¿Lo vemos en una demo corta?",
     replies: [
       {
         id: "demo-rest-gap-wa",
@@ -110,7 +115,7 @@ export const BOT_NODES: Record<string, BotNode> = {
   },
   "demo-ferr-qualify": {
     id: "demo-ferr-qualify",
-    text: "En ferretería, ¿hoy cotizan y consultan stock por WhatsApp?",
+    text: "En ferretería, ¿hoy te piden cotizaciones por WhatsApp?",
     replies: [
       {
         id: "demo-ferr-self",
@@ -126,7 +131,7 @@ export const BOT_NODES: Record<string, BotNode> = {
   },
   "demo-ferreteria": {
     id: "demo-ferreteria",
-    text: "En ferretería el bot cotiza, consulta stock y no pierde la venta si estás atendiendo en mostrador. Te enseñamos el flujo en una demo corta. ¿La vemos juntos?",
+    text: "Con el catálogo en tu web, el cliente arma su lista y te llega completa al WhatsApp para que la cotices. Te lo enseñamos en una demo corta. ¿La vemos juntos?",
     replies: [
       { id: "demo-ferr-wa", label: "Sí, ver la demo", next: "wa-demo-ferreteria" },
       { id: "demo-ferr-back", label: "Ver otras opciones", next: "welcome" },
@@ -135,7 +140,7 @@ export const BOT_NODES: Record<string, BotNode> = {
   },
   "demo-ferreteria-gap": {
     id: "demo-ferreteria-gap",
-    text: "Si un mensaje se queda sin respuesta, el cliente cotiza en otro lado. El bot responde stock y precio aunque estés en mostrador. ¿Te muestro el flujo?",
+    text: "Si un mensaje se queda sin respuesta, el cliente cotiza en otro lado. Con el catálogo en tu web, ve tus productos sin esperar y te envía su lista ya armada. ¿Te muestro cómo funciona?",
     replies: [
       {
         id: "demo-ferr-gap-wa",
@@ -146,9 +151,27 @@ export const BOT_NODES: Record<string, BotNode> = {
     ],
     whatsappIntent: "demo-ferreteria",
   },
+  "demo-citas": {
+    id: "demo-citas",
+    text: "Hoy te armamos la web con tu ficha de Google Maps y botón de WhatsApp, para que te encuentren y te escriban. El agente que agenda citas por WhatsApp llega próximamente y ya tiene lista de espera. ¿Qué prefieres?",
+    replies: [
+      {
+        id: "demo-citas-wa",
+        label: "Ver la demo de la web",
+        next: "wa-demo-citas",
+      },
+      {
+        id: "demo-citas-wait",
+        label: "Unirme a la lista de espera",
+        next: "wa-citas",
+      },
+      { id: "demo-citas-back", label: "Ver otras opciones", next: "welcome" },
+    ],
+    whatsappIntent: "demo-citas",
+  },
   "demo-otro-qualify": {
     id: "demo-otro-qualify",
-    text: "¿Hoy atiendes las consultas de WhatsApp vos mismo?",
+    text: "¿Hoy atiendes las consultas de WhatsApp tú mismo?",
     replies: [
       { id: "demo-otro-self", label: "Sí, cuando puedo", next: "demo-otro" },
       {
@@ -160,7 +183,7 @@ export const BOT_NODES: Record<string, BotNode> = {
   },
   "demo-otro": {
     id: "demo-otro",
-    text: "También armamos el bot para boutiques, servicios y otros rubros en Arequipa. Cuéntanos tu giro por WhatsApp y te proponemos el flujo. ¿Seguimos ahí?",
+    text: "También armamos webs con Google Maps y catálogo para boutiques, servicios y otros rubros en Arequipa. Cuéntanos tu giro por WhatsApp y te proponemos qué te conviene. ¿Seguimos ahí?",
     replies: [
       { id: "demo-otro-wa", label: "Sí, hablar por WhatsApp", next: "wa-demo-otro" },
       { id: "demo-otro-back", label: "Ver otras opciones", next: "welcome" },
@@ -169,7 +192,7 @@ export const BOT_NODES: Record<string, BotNode> = {
   },
   "demo-otro-gap": {
     id: "demo-otro-gap",
-    text: "Si WhatsApp se te junta, se enfrían cotizaciones. Armamos el flujo para tu rubro en Arequipa y te lo mostramos. ¿Lo vemos por WhatsApp?",
+    text: "Si WhatsApp se te junta, se enfrían cotizaciones. Una web con tus servicios y precios responde lo que más te preguntan. ¿Lo vemos por WhatsApp?",
     replies: [
       {
         id: "demo-otro-gap-wa",
@@ -182,7 +205,7 @@ export const BOT_NODES: Record<string, BotNode> = {
   },
   audit: {
     id: "audit",
-    text: "La Auditoría Express es una revisión de 20–30 min de tu WhatsApp, Google Maps y operación. Sin compromiso, en Arequipa. ¿Te la agendo con el equipo?",
+    text: "La Auditoría Express es una revisión de 20–30 min de tu WhatsApp, tu Google Maps y tu web. Sin compromiso, en Arequipa. ¿Te la agendo con el equipo?",
     replies: [
       { id: "audit-yes", label: "Sí, agendar", next: "audit-maps" },
       { id: "audit-more", label: "Primero cuéntame más", next: "audit-detail" },
@@ -190,7 +213,7 @@ export const BOT_NODES: Record<string, BotNode> = {
   },
   "audit-detail": {
     id: "audit-detail",
-    text: "Revisamos si apareces cuando te buscan cerca, si respondes a tiempo y si el inventario te frena ventas. Sales con 2–3 acciones concretas. ¿Agendamos?",
+    text: "Revisamos si apareces cuando te buscan cerca, si respondes a tiempo y si tu web o tus redes ayudan a que te escriban. Sales con 2–3 acciones concretas. ¿Agendamos?",
     replies: [
       { id: "audit-detail-yes", label: "Sí, agendar", next: "audit-maps" },
       { id: "audit-detail-back", label: "Ver otras opciones", next: "welcome" },
@@ -218,7 +241,7 @@ export const BOT_NODES: Record<string, BotNode> = {
   },
   "audit-maps-no": {
     id: "audit-maps-no",
-    text: "Justo por eso sirve: Maps + WhatsApp + operación, sin compromiso. Sales con 2–3 acciones concretas. ¿Agendamos 20–30 min en Arequipa?",
+    text: "Justo por eso sirve: Maps + WhatsApp + web, sin compromiso. Sales con 2–3 acciones concretas. ¿Agendamos 20–30 min en Arequipa?",
     replies: [
       { id: "audit-maps-no-book", label: "Sí, agendar", next: "audit-book" },
       { id: "audit-maps-no-back", label: "Ver otras opciones", next: "welcome" },
@@ -238,64 +261,64 @@ export const BOT_NODES: Record<string, BotNode> = {
     text: "¿Qué te frena más las ventas hoy?",
     replies: [
       {
-        id: "pain-whatsapp",
-        label: "WhatsApp: no doy abasto",
-        next: "price-pro",
-      },
-      {
         id: "pain-maps",
         label: "No aparezco en Google Maps",
-        next: "price-basico",
+        next: "price-presencia",
       },
       {
-        id: "pain-stock",
-        label: "Inventario o más de un local",
-        next: "price-enterprise",
+        id: "pain-orders",
+        label: "Los pedidos por chat me quitan tiempo",
+        next: "price-catalogo",
+      },
+      {
+        id: "pain-appointments",
+        label: "Pierdo citas por no responder",
+        next: "price-citas",
       },
       { id: "pain-all", label: "Ver todos los precios", next: "prices" },
     ],
   },
   prices: {
     id: "prices",
-    text: `Precios en soles (PEN). Implementación con Socios Fundadores −25%: ${formatPricesSummary()} El descuento aplica al pago único, no a la mensualidad. 5 cupos.`,
+    text: `Precios en soles (PEN) con IGV incluido. Implementación con Socios Fundadores −25%: ${formatPricesSummary()} El descuento aplica al pago único, no a la mensualidad. 5 cupos.`,
     replies: [
-      { id: "price-basico", label: "Elegir Básico", next: "price-basico" },
-      { id: "price-pro", label: "Elegir Pro", next: "price-pro" },
-      { id: "price-ent", label: "Elegir Enterprise", next: "price-enterprise" },
+      { id: "price-presencia", label: "Ver Presencia", next: "price-presencia" },
+      { id: "price-catalogo", label: "Ver Catálogo", next: "price-catalogo" },
+      { id: "price-citas", label: "Ver Citas (próximamente)", next: "price-citas" },
       { id: "price-table", label: "Ver tabla en la página", next: "price-scroll" },
     ],
     whatsappIntent: "precios",
   },
-  "price-basico": {
-    id: "price-basico",
-    text: `Básico: web express, SEO local, bot WhatsApp y POS básico. Implementación ${formatLaunchPrice(getPackageById("basico")!.launchPrice)} + ${formatMonthly(getPackageById("basico")!.monthly)}. Te pasamos al equipo por WhatsApp para armar la propuesta.`,
+  "price-presencia": {
+    id: "price-presencia",
+    text: `Presencia: web de una página, ficha de Google Maps optimizada, botón de WhatsApp y Libro de Reclamaciones. Implementación ${formatLaunchPrice(getPackageById("presencia")!.launchPrice)} + ${formatMonthly(getPackageById("presencia")!.monthly)}, con IGV incluido. Te pasamos al equipo por WhatsApp para armar la propuesta.`,
     replies: [
-      { id: "basico-wa", label: "Continuar en WhatsApp", next: "wa-basico" },
-      { id: "basico-back", label: "Ver otros paquetes", next: "prices" },
+      { id: "presencia-wa", label: "Continuar en WhatsApp", next: "wa-presencia" },
+      { id: "presencia-back", label: "Ver otros paquetes", next: "prices" },
     ],
-    whatsappIntent: "basico",
+    whatsappIntent: "presencia",
   },
-  "price-pro": {
-    id: "price-pro",
-    text: `Pro (recomendado): web catálogo, bot IA para pedidos y ERP (POS + inventario). Implementación ${formatLaunchPrice(getPackageById("pro")!.launchPrice)} + ${formatMonthly(getPackageById("pro")!.monthly)}. ¿Hablamos por WhatsApp?`,
+  "price-catalogo": {
+    id: "price-catalogo",
+    text: `Catálogo (recomendado): todo lo de Presencia más una carta o catálogo que tú editas y pedidos que llegan armados a tu WhatsApp. Implementación ${formatLaunchPrice(getPackageById("catalogo")!.launchPrice)} + ${formatMonthly(getPackageById("catalogo")!.monthly)}, con IGV incluido. ¿Hablamos por WhatsApp?`,
     replies: [
-      { id: "pro-wa", label: "Continuar en WhatsApp", next: "wa-pro" },
-      { id: "pro-back", label: "Ver otros paquetes", next: "prices" },
+      { id: "catalogo-wa", label: "Continuar en WhatsApp", next: "wa-catalogo" },
+      { id: "catalogo-back", label: "Ver otros paquetes", next: "prices" },
     ],
-    whatsappIntent: "pro",
+    whatsappIntent: "catalogo",
   },
-  "price-enterprise": {
-    id: "price-enterprise",
-    text: `Enterprise: e-commerce, bot IA texto/voz, ERP multisucursal y soporte prioritario. Implementación ${formatLaunchPrice(getPackageById("enterprise")!.launchPrice)} + ${formatMonthly(getPackageById("enterprise")!.monthly)}. El equipo te arma la propuesta por WhatsApp.`,
+  "price-citas": {
+    id: "price-citas",
+    text: `Citas llega próximamente: todo lo de Presencia más un agente de WhatsApp que responde, agenda la cita y pasa a una persona. Precio previsto: ${formatLaunchPrice(getPackageById("citas")!.launchPrice)} + ${formatMonthly(getPackageById("citas")!.monthly)}, con IGV incluido. Todavía no está a la venta, pero puedes entrar a la lista de espera.`,
     replies: [
-      { id: "ent-wa", label: "Continuar en WhatsApp", next: "wa-enterprise" },
-      { id: "ent-back", label: "Ver otros paquetes", next: "prices" },
+      { id: "citas-wa", label: "Unirme a la lista de espera", next: "wa-citas" },
+      { id: "citas-back", label: "Ver otros paquetes", next: "prices" },
     ],
-    whatsappIntent: "enterprise",
+    whatsappIntent: "citas",
   },
   "price-scroll": {
     id: "price-scroll",
-    text: "Abajo en la página está la tabla completa (Básico, Pro y Enterprise) con el badge Socios Fundadores. Si quieres, también te lo explico por WhatsApp.",
+    text: "Abajo en la página está la tabla completa (Presencia, Catálogo y Citas) con el badge Socios Fundadores. Si quieres, también te lo explico por WhatsApp.",
     replies: [
       { id: "scroll-wa", label: "Consultar por WhatsApp", next: "wa-precios" },
       { id: "scroll-back", label: "Ver otras opciones", next: "welcome" },
@@ -307,12 +330,13 @@ export const BOT_NODES: Record<string, BotNode> = {
 const WHATSAPP_NODES: Record<string, WhatsAppIntent> = {
   "wa-demo-restaurante": "demo-restaurante",
   "wa-demo-ferreteria": "demo-ferreteria",
+  "wa-demo-citas": "demo-citas",
   "wa-demo-otro": "demo-otro",
   "wa-auditoria": "auditoria",
   "wa-precios": "precios",
-  "wa-basico": "basico",
-  "wa-pro": "pro",
-  "wa-enterprise": "enterprise",
+  "wa-presencia": "presencia",
+  "wa-catalogo": "catalogo",
+  "wa-citas": "citas",
 };
 
 export function getBotNode(id: string): BotNode | undefined {
