@@ -20,8 +20,11 @@ export function openWhatsAppLead(intent: LeadIntent = "generic"): string {
 function buildLeadWhatsAppMessage(lead: LeadInput): string {
   const pkg = getPackageById(lead.paquete);
   const packageLabel = pkg?.name ?? lead.paquete;
+  const request = pkg?.comingSoon
+    ? "entrar a la lista de espera del"
+    : "información sobre el";
   const lines = [
-    `Hola, soy ${lead.nombre} y quiero información sobre el paquete ${packageLabel} de ARIQ Labs.`,
+    `Hola, soy ${lead.nombre} y quiero ${request} paquete ${packageLabel} de ARIQ Labs.`,
     `Teléfono: ${lead.telefono}`,
   ];
 

@@ -62,7 +62,7 @@ export const leadInputSchema = z.object({
       "Teléfono inválido. Usa formato Perú: +51 seguido de 9 dígitos",
     ),
   paquete: z.enum(PACKAGE_IDS, {
-    message: "Paquete inválido. Valores: basico, pro, enterprise",
+    message: "Paquete inválido. Valores: presencia, catalogo, citas",
   }),
   utm_source: z
     .string()

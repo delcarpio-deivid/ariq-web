@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { AriqIsotipoSvg } from "@/lib/brand-isotipo";
 
-export const alt = "ARIQ Labs — Automatiza WhatsApp y SEO Local en Arequipa";
+export const alt = "ARIQ Labs — Web, Google Maps y WhatsApp para pymes en Arequipa";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -51,7 +51,7 @@ export default function OpenGraphImage() {
             margin: 0,
           }}
         >
-          Automatiza tu WhatsApp y posiciónate primero en Google Maps
+          Haz que te encuentren en Google Maps y te escriban por WhatsApp
         </p>
         <p
           style={{

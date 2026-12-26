@@ -5,6 +5,7 @@ import {
   formatLaunchPrice,
   formatMonthly,
   formatSoles,
+  getImplementationPrice,
   type Package,
 } from "@/lib/packages";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
@@ -29,8 +30,9 @@ export function PreciosTable({ packages }: PreciosTableProps) {
             Paquetes y precios
           </h2>
           <p className="mt-3 font-body text-base text-brand-text">
-            Precios en Soles (PEN). El descuento aplica al pago único de
-            implementación, no a la mensualidad. Hasta agotar 5 cupos.
+            Precios en soles (PEN) con IGV incluido. El descuento aplica al pago único de
+            implementación, no a la mensualidad. Vale para Presencia y Catálogo,
+            hasta agotar 5 cupos.
           </p>
         </div>
 
@@ -47,13 +49,20 @@ export function PreciosTable({ packages }: PreciosTableProps) {
                       Recomendado
                     </span>
                   ) : null}
+                  {pkg.comingSoon ? <Badge>Próximamente</Badge> : null}
                 </div>
 
-                <p className="font-body text-sm text-brand-text/80 line-through">
-                  S/ {formatSoles(pkg.listPrice)}
+                <p className="mb-4 font-body text-sm text-brand-text">
+                  {pkg.audience}
                 </p>
+
+                {pkg.launchPrice !== undefined ? (
+                  <p className="font-body text-sm text-brand-text/80 line-through">
+                    S/ {formatSoles(pkg.listPrice)}
+                  </p>
+                ) : null}
                 <p className="font-heading text-3xl font-bold text-brand-primary">
-                  {formatLaunchPrice(pkg.launchPrice)}
+                  {formatLaunchPrice(getImplementationPrice(pkg))}
                 </p>
                 <p className="mt-1 font-body text-sm text-brand-text">
                   + {formatMonthly(pkg.monthly)}
@@ -81,9 +90,15 @@ export function PreciosTable({ packages }: PreciosTableProps) {
                   rel="noopener noreferrer"
                   variant={pkg.recommended ? "primary" : "secondary"}
                   className="mt-8 w-full"
-                  aria-label={`Elegir paquete ${pkg.name} — contactar por WhatsApp`}
+                  aria-label={
+                    pkg.comingSoon
+                      ? `Unirme a la lista de espera del paquete ${pkg.name} por WhatsApp`
+                      : `Elegir paquete ${pkg.name} — contactar por WhatsApp`
+                  }
                 >
-                  Elegir {pkg.name}
+                  {pkg.comingSoon
+                    ? "Unirme a la lista de espera"
+                    : `Elegir ${pkg.name}`}
                 </Button>
               </Card>
             </li>
@@ -92,7 +107,7 @@ export function PreciosTable({ packages }: PreciosTableProps) {
 
         <p className="mt-8 text-center font-body text-xs text-brand-text/80">
           Oferta de lanzamiento por tiempo limitado. Mensualidades no incluidas
-          en el descuento del −25%.
+          en el descuento del −25%. El paquete Citas todavía no está a la venta.
         </p>
       </div>
     </section>

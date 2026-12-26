@@ -15,11 +15,12 @@ export function Hero() {
             Arequipa · Pymes locales
           </p>
           <h1 className="font-heading text-4xl font-bold leading-tight text-brand-primary sm:text-5xl">
-            Automatiza tu WhatsApp y posiciónate primero en Google Maps
+            Haz que te encuentren en Google Maps y te escriban por WhatsApp
           </h1>
           <p className="font-body text-lg leading-relaxed text-brand-text">
-            Web + Bot IA + ERP liviano en solo 10 días. Precios en soles, hecho
-            en Arequipa para pymes locales.
+            Tu web, tu ficha de Google Maps y tu catálogo listos en 10 días
+            hábiles. Precios en soles con IGV incluido, hecho en Arequipa para
+            pymes locales.
           </p>
           <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
             <Button

@@ -1,7 +1,20 @@
+import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
-import { MapPin, MessageSquare, Package } from "lucide-react";
+import {
+  CalendarCheck,
+  MapPin,
+  ShoppingBag,
+  type LucideIcon,
+} from "lucide-react";
 
-const PILLARS = [
+type Pillar = {
+  icon: LucideIcon;
+  title: string;
+  description: string;
+  comingSoon?: boolean;
+};
+
+const PILLARS: Pillar[] = [
   {
     icon: MapPin,
     title: "SEO Local + Web ultrarrápida",
@@ -9,18 +22,19 @@ const PILLARS = [
       "Aparece en Google Maps y en las búsquedas de tu zona. Tu negocio visible cuando te buscan cerca.",
   },
   {
-    icon: MessageSquare,
-    title: "Bot de WhatsApp con IA",
+    icon: ShoppingBag,
+    title: "Carta o catálogo con pedido por WhatsApp",
     description:
-      "Atiende pedidos y preguntas 24/7, aunque estés ocupado en el local. No pierdas ni una venta por no responder a tiempo.",
+      "Tus clientes eligen en tu web y el pedido te llega armado al WhatsApp. Tú mismo cambias productos y precios.",
   },
   {
-    icon: Package,
-    title: "ERP/SaaS liviano",
+    icon: CalendarCheck,
+    title: "Agente de citas por WhatsApp",
     description:
-      "Controla inventario y ventas (POS) desde el celular o la PC. Sabes qué tienes en stock sin cuadernos ni planillas.",
+      "Responderá a tus clientes, agendará la cita y pasará la conversación a una persona cuando haga falta. Ya puedes entrar a la lista de espera.",
+    comingSoon: true,
   },
-] as const;
+];
 
 export function Servicios() {
   return (
@@ -31,12 +45,12 @@ export function Servicios() {
             Todo lo que tu pyme necesita
           </h2>
           <p className="mt-3 font-body text-lg text-brand-text">
-            Tres pilares para vender más sin contratar más personal.
+            Que te encuentren, que te escriban y que pedirte sea fácil.
           </p>
         </div>
 
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {PILLARS.map(({ icon: Icon, title, description }) => (
+          {PILLARS.map(({ icon: Icon, title, description, comingSoon }) => (
             <li key={title}>
               <Card className="h-full">
                 <span
@@ -45,6 +59,9 @@ export function Servicios() {
                 >
                   <Icon className="size-6" strokeWidth={2} />
                 </span>
+                {comingSoon ? (
+                  <Badge className="mb-3 self-start">Próximamente</Badge>
+                ) : null}
                 <h3 className="font-heading text-xl font-semibold text-brand-primary">
                   {title}
                 </h3>

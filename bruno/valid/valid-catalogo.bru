@@ -1,7 +1,7 @@
 meta {
-  name: Valid Basico
+  name: Valid Catalogo
   type: http
-  seq: 2
+  seq: 1
 }
 
 post {
@@ -16,9 +16,10 @@ headers {
 
 body:json {
   {
-    "nombre": "Carlos Ruiz",
-    "telefono": "912345678",
-    "paquete": "basico"
+    "nombre": "María López",
+    "telefono": "987654321",
+    "paquete": "catalogo",
+    "negocio": "Cafetería Centro"
   }
 }
 
@@ -27,10 +28,11 @@ tests {
     expect(res.status).to.equal(202);
   });
 
-  test("includes whatsappUrl with paquete Basico", function() {
+  test("includes whatsappUrl with lead details", function() {
     expect(res.body.whatsappUrl).to.be.a("string");
+    expect(res.body.whatsappUrl).to.include("wa.me");
     const decoded = decodeURIComponent(res.body.whatsappUrl);
-    expect(decoded).to.include("Carlos Ruiz");
-    expect(decoded).to.include("paquete Básico");
+    expect(decoded).to.include("María López");
+    expect(decoded).to.include("paquete Catálogo");
   });
 }

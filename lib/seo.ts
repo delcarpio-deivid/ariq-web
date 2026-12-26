@@ -2,7 +2,7 @@ import { getWhatsAppNumber } from "@/lib/whatsapp";
 
 export function getSiteUrl(): string {
   const url = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-  return url && url.length > 0 ? url : "https://ariqlabs.pe";
+  return url && url.length > 0 ? url : "https://ariqlabs.com";
 }
 
 export function getLocalBusinessJsonLd(): Record<string, unknown> {
@@ -14,7 +14,7 @@ export function getLocalBusinessJsonLd(): Record<string, unknown> {
     "@type": "LocalBusiness",
     name: "ARIQ Labs",
     description:
-      "Agencia B2B de tecnología, software e IA para pymes en Arequipa. Web, bot de WhatsApp con IA y ERP liviano en 10 días.",
+      "Agencia de tecnología para pymes en Arequipa. Web, ficha de Google Maps y catálogo con pedidos por WhatsApp en 10 días hábiles.",
     url,
     address: {
       "@type": "PostalAddress",

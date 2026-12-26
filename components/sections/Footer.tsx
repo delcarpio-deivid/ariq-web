@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/Button";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 const LEGAL_FOOTNOTE =
-  "Precios en Soles (PEN). Oferta Socios Fundadores −25% en implementación, 5 cupos, vigente por tiempo limitado. Descuento sujeto a testimonio autorizado. Mensualidades no incluidas en la promoción.";
+  "Precios en soles (PEN) con IGV incluido. Oferta Socios Fundadores −25% en la implementación de Presencia y Catálogo, 5 cupos, vigente por tiempo limitado. Descuento sujeto a testimonio autorizado. Mensualidades no incluidas en la promoción.";
 
 export function Footer() {
   const whatsappHref = buildWhatsAppUrl("generic");
