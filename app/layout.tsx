@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { Outfit, Plus_Jakarta_Sans } from "next/font/google";
 import { MotionProvider } from "@/components/MotionProvider";
-import { AriqChatWidget } from "@/components/ui/AriqChatWidget";
-import { getLocalBusinessJsonLd, getSiteUrl } from "@/lib/seo";
+import { getSiteUrl } from "@/lib/seo";
 import "./globals.css";
 
 const outfit = Outfit({
@@ -52,18 +51,12 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const jsonLd = getLocalBusinessJsonLd();
-
   return (
     <html
       lang="es-PE"
       className={`${outfit.variable} ${plusJakarta.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
         <a
           href="#contenido"
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-brand-secondary focus:px-4 focus:py-3 focus:font-body focus:text-sm focus:font-medium focus:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-secondary focus-visible:ring-offset-2"
@@ -71,7 +64,6 @@ export default function RootLayout({
           Saltar al contenido
         </a>
         <MotionProvider>{children}</MotionProvider>
-        <AriqChatWidget />
       </body>
     </html>
   );
